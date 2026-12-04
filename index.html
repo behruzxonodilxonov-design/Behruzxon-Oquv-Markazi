@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behruzxon Education</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./app.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #26364b;
+            background: #ffffff;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #1456a0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #34445b;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #1768c5;
+        }
+
+        .hero {
+            min-height: 470px;
+            background: linear-gradient(120deg, #e7f1ff, #f8fbff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            color: #174c89;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            margin: 0 auto 25px;
+            color: #58677c;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 6px;
+            background: #1768c5;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #104b91;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 75px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #174c89;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #78869a;
+        }
+
+        .about {
+            background: #f7f9fc;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 780px;
+            margin: auto;
+            line-height: 1.9;
+            color: #58677c;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .course-card {
+            border: 1px solid #e5eaf1;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .course-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+        }
+
+        .course-image {
+            height: 155px;
+            background: #eaf3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+        }
+
+        .course-info {
+            padding: 20px;
+        }
+
+        .course-info h3 {
+            color: #174c89;
+            margin-bottom: 12px;
+        }
+
+        .course-info p {
+            color: #68768a;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 68px;
+            margin-bottom: 18px;
+        }
+
+        .course-info .btn {
+            width: 100%;
+        }
+
+        .features {
+            background: #f7f9fc;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e8edf3;
+        }
+
+        .feature-card .icon {
+            font-size: 38px;
+        }
+
+        .feature-card h3 {
+            color: #174c89;
+            margin: 15px 0;
+        }
+
+        .feature-card p {
+            color: #68768a;
+            line-height: 1.6;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 15px;
+            color: #68768a;
+        }
+
+        footer {
+            background: #153b67;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .modal-box h2 {
+            color: #174c89;
+            margin-bottom: 22px;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .modal-box input,
+        .modal-box select {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ec;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .modal-box input:focus,
+        .modal-box select:focus {
+            outline: 1px solid #1768c5;
+        }
+
+        .modal-box .btn {
+            width: 100%;
+        }
+
+        #message {
+            margin-top: 15px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        @media(max-width: 850px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .courses {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .courses,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">BEHRUZXON EDUCATION</div>
+
+        <div class="nav-links">
+            <a href="#home">Bosh sahifa</a>
+            <a href="#about">Biz haqimizda</a>
+            <a href="#courses">Kurslarimiz</a>
+            <a href="#features">Afzalliklar</a>
+            <a href="#contact">Aloqa</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <canvas id="particles"></canvas>
+
+    <div class="hero-content">
+        <h1>Bilim bilan kelajagingizni yarating!</h1>
+        <p>
+            Xorijiy tillar, IT, SAT va ona tili kurslari.
+            O‘z maqsadingizga biz bilan erishing!
+        </p>
+        <button class="btn open-modal">Kursga yozilish</button>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>Biz haqimizda</h2>
+            <p>Bizning o‘quv markazimiz</p>
+        </div>
+
+        <p>
+            BEHRUZXON EDUCATION — zamonaviy ta'lim markazi.
+            Biz o‘quvchilarga sifatli ta'lim, tajribali ustozlar
+            va qulay o‘quv muhitini taklif qilamiz.
+            Biz bilan yangi bilim va imkoniyatlarga ega bo‘ling!
+        </p>
+    </div>
+</section>
+
+<section id="courses">
+    <div class="container">
+        <div class="section-title">
+            <h2>Bizning kurslarimiz</h2>
+            <p>O‘zingizga mos kursni tanlang</p>
+        </div>
+
+        <div class="courses">
+
+            <div class="course-card">
+                <div class="course-image">🌍</div>
+                <div class="course-info">
+                    <h3>Xorijiy tillar</h3>
+                    <p>Ingliz tili va boshqa xorijiy tillarni o‘rganing.</p>
+                    <button class="btn open-modal" data-course="Xorijiy tillar">
+                        Kursga yozilish
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image">💻</div>
+                <div class="course-info">
+                    <h3>IT kurslari</h3>
+                    <p>Dasturlash va zamonaviy texnologiyalarni o‘rganing.</p>
+                    <button class="btn open-modal" data-course="IT kurslari">
+                        Kursga yozilish
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image">📐</div>
+                <div class="course-info">
+                    <h3>SAT kurslari</h3>
+                    <p>Xalqaro imtihonlarga tayyorlaning.</p>
+                    <button class="btn open-modal" data-course="SAT kurslari">
+                        Kursga yozilish
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image">📚</div>
+                <div class="course-info">
+                    <h3>Ona tili</h3>
+                    <p>Ona tili va adabiyot fanidan bilimlaringizni oshiring.</p>
+                    <button class="btn open-modal" data-course="Ona tili va adabiyot">
+                        Kursga yozilish
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nima uchun biz?</h2>
+            <p>Bizning afzalliklarimiz</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">👨‍🏫</div>
+                <h3>Tajribali ustozlar</h3>
+                <p>Malakali o‘qituvchilar bilan sifatli ta'lim.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Yuqori natijalar</h3>
+                <p>Har bir o‘quvchining maqsadiga e'tibor.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🏆</div>
+                <h3>Qulay muhit</h3>
+                <p>Zamonaviy va qulay o‘quv xonalari.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Biz bilan bog‘laning</h2>
+            <p>Savollaringiz bo‘lsa, murojaat qiling.</p>
+        </div>
+
+        <p>📞 Telefon: +998 XX XXX XX XX</p>
+        <p>📍 Manzil: O‘quv markazingiz manzili</p>
+
+        <button class="btn open-modal">Kursga yozilish</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 BEHRUZXON EDUCATION. Barcha huquqlar himoyalangan.
+</footer>
+
+<div class="modal" id="registerModal">
+    <div class="modal-box">
+
+        <span class="close">&times;</span>
+
+        <h2>Kursga yozilish</h2>
+
+        <form id="registerForm">
+
+            <input type="text" name="firstName"
+                placeholder="Ismingiz" required>
+
+            <input type="text" name="lastName"
+                placeholder="Familiyangiz" required>
+
+            <input type="tel" name="phone"
+                placeholder="+998901234567" required>
+
+            <input type="number" name="age"
+                placeholder="Yoshingiz" min="5" max="100" required>
+
+            <select name="course" id="courseSelect" required>
+                <option value="">Kursni tanlang</option>
+                <option value="Xorijiy tillar">Xorijiy tillar</option>
+                <option value="IT kurslari">IT kurslari</option>
+                <option value="SAT kurslari">SAT kurslari</option>
+                <option value="Ona tili va adabiyot">Ona tili va adabiyot</option>
+            </select>
+
+            <button type="submit" class="btn" id="submitBtn">
+                Yuborish
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // Forma oynasini ochish
+    $(".open-modal").click(function() {
+        var course = $(this).attr("data-course");
+
+        if (course) {
+            $("#courseSelect").val(course);
+        }
+
+        $("#message").text("");
+        $("#registerModal").css("display", "flex");
+    });
+
+    // Forma oynasini yopish
+    $(".close").click(function() {
+        $("#registerModal").hide();
+    });
+
+    $("#registerModal").click(function(event) {
+        if (event.target === this) {
+            $(this).hide();
+        }
+    });
+
+    // Forma yuborish
+    $("#registerForm").submit(async function(event) {
+        event.preventDefault();
+
+        var firstName = $("input[name='firstName']").val().trim();
+        var lastName = $("input[name='lastName']").val().trim();
+        var phone = $("input[name='phone']").val().trim();
+        var age = $("input[name='age']").val();
+        var course = $("#courseSelect").val();
+
+        var cleanPhone = phone.replace(/[\s\-()]/g, "");
+
+        if (!/^(\+998|998)?\d{9}$/.test(cleanPhone)) {
+            $("#message").css("color", "red")
+                .text("Telefon raqamini to‘g‘ri kiriting!");
+            return;
+        }
+
+        if (Number(age) < 5 || Number(age) > 100) {
+            $("#message").css("color", "red")
+                .text("Yoshni to‘g‘ri kiriting!");
+            return;
+        }
+
+        var button = $("#submitBtn");
+
+        button.prop("disabled", true).text("Yuborilmoqda...");
+
+        try {
+            var response = await fetch("/.netlify/functions/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    firstName: firstName,
+                    lastName: lastName,
+                    phone: phone,
+                    age: age,
+                    course: course
+                })
+            });
+
+            var result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Xatolik yuz berdi!");
+            }
+
+            $("#message").css("color", "green")
+                .text("Ma’lumotlaringiz muvaffaqiyatli yuborildi!");
+
+            $("#registerForm")[0].reset();
+
+        } catch (error) {
+            $("#message").css("color", "red")
+                .text(error.message || "Xabar yuborilmadi!");
+        }
+
+        button.prop("disabled", false).text("Yuborish");
+    });
+
+    // Canvas animatsiyasi
+    var canvas = document.getElementById("particles");
+    var ctx = canvas.getContext("2d");
+    var particles = [];
+
+    function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        particles = [];
+
+        for (var i = 0; i < 35; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                speed: Math.random() * 0.4 + 0.1
+            });
+        }
+    }
+
+    function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(function(p) {
+            p.y -= p.speed;
+
+            if (p.y < 0) {
+                p.y = canvas.height;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = "#6d9fd4";
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animateCanvas);
+    }
+
+    resizeCanvas();
+    animateCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+});
+</script>
+
+</body>
+</html>
